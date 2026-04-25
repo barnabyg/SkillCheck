@@ -15,7 +15,7 @@ class AppSettings(BaseModel):
     benchmark_dir: Path = Field(default=PROJECT_ROOT / "benchmarks")
     skill_dir: Path = Field(default=PROJECT_ROOT / "skills")
     output_dir: Path = Field(default=PROJECT_ROOT / "results")
-    judge_model: str = "gpt-4.1-mini"
+    judge_model: str = "gpt-5.4-mini"
     skill_command_template: str = "python scripts/mock_skill.py"
     skill_timeout_seconds: int = 30
     judge_timeout_seconds: int = 60
