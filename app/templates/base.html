@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}SkillCheck{% endblock %}</title>
+  {% if standalone %}
+  <style>{{ inline_css }}</style>
+  {% else %}
+  <link rel="stylesheet" href="{{ url_for('static', path='styles.css') }}">
+  {% endif %}
+</head>
+<body>
+  <main class="page-shell">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">Local Skill Evaluation</p>
+        <h1>SkillCheck</h1>
+      </div>
+      <p class="header-copy">A simple harness for benchmarking a Claude Java review skill with an LLM judge.</p>
+    </header>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

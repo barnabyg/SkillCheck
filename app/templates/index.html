@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% set standalone = False %}
+{% block title %}SkillCheck{% endblock %}
+{% block content %}
+<section class="panel">
+  <h2>Run Evaluation</h2>
+  <p class="muted">Select one benchmark and one skill folder, then run the evaluation synchronously in this browser request.</p>
+  {% if error %}
+  <div class="alert">{{ error }}</div>
+  {% endif %}
+  <form method="post" action="/runs" class="form-grid" onsubmit="document.getElementById('run-button').disabled = true; document.getElementById('run-button').innerText = 'Running...';">
+    <label for="benchmark_name">Benchmark</label>
+    <select id="benchmark_name" name="benchmark_name" required>
+      <option value="">Select benchmark</option>
+      {% for benchmark in benchmarks %}
+      <option value="{{ benchmark }}" {% if benchmark == selected_benchmark %}selected{% endif %}>{{ benchmark }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="skill_name">Skill</label>
+    <select id="skill_name" name="skill_name" required>
+      <option value="">Select skill</option>
+      {% for skill in skills %}
+      <option value="{{ skill.name }}" {% if skill.name == selected_skill %}selected{% endif %}>{{ skill.name }}</option>
+      {% endfor %}
+    </select>
+
+    <button id="run-button" type="submit">Run Evaluation</button>
+  </form>
+</section>
+
+<section class="panel two-column">
+  <div>
+    <h2>Available Benchmarks</h2>
+    <ul class="simple-list">
+      {% for benchmark in benchmarks %}
+      <li>{{ benchmark }}</li>
+      {% else %}
+      <li>No benchmark files found.</li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div>
+    <h2>Available Skills</h2>
+    <ul class="simple-list">
+      {% for skill in skills %}
+      <li>{{ skill.name }}</li>
+      {% else %}
+      <li>No skill folders with SKILL.md found.</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

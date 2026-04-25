@@ -1,0 +1,24 @@
+{
+  "benchmarkName": "Java Code Review Benchmark 1",
+  "cases": [
+    {
+      "id": "case-001",
+      "question": "Review this Java method for correctness and maintainability issues.",
+      "code": "public String getName(User user) { return user.getName().trim(); }",
+      "modelAnswers": [
+        "A good answer should identify the possible NullPointerException if user is null.",
+        "A good answer should identify the possible NullPointerException if getName() returns null.",
+        "A good answer should suggest defensive null handling or clear preconditions."
+      ]
+    },
+    {
+      "id": "case-002",
+      "question": "Review this Java method for concurrency or correctness issues.",
+      "code": "private static final SimpleDateFormat FORMAT = new SimpleDateFormat(\"yyyy-MM-dd\"); public String format(Date date) { return FORMAT.format(date); }",
+      "modelAnswers": [
+        "A good answer should identify that SimpleDateFormat is not thread-safe.",
+        "A good answer should suggest a thread-safe replacement such as DateTimeFormatter or safe synchronization."
+      ]
+    }
+  ]
+}

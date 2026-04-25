@@ -1,0 +1,9 @@
+{
+  "benchmark_dir": "benchmarks",
+  "skill_dir": "skills",
+  "output_dir": "results",
+  "judge_model": "gpt-4.1-mini",
+  "skill_command_template": "python scripts/mock_skill.py",
+  "skill_timeout_seconds": 30,
+  "judge_timeout_seconds": 60
+}

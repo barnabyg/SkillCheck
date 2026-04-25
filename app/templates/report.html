@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}SkillCheck Report{% endblock %}
+{% block content %}
+<section class="panel">
+  <h2>Evaluation Report</h2>
+  <div class="stats-grid">
+    <article class="stat-card">
+      <span class="stat-label">Benchmark</span>
+      <strong>{{ result.benchmark_name }}</strong>
+    </article>
+    <article class="stat-card">
+      <span class="stat-label">Skill</span>
+      <strong>{{ result.skill_name }}</strong>
+    </article>
+    <article class="stat-card">
+      <span class="stat-label">Judge Model</span>
+      <strong>{{ result.judge_model }}</strong>
+    </article>
+    <article class="stat-card">
+      <span class="stat-label">Average Score</span>
+      <strong>{{ "%.2f"|format(result.average_score) }}</strong>
+    </article>
+  </div>
+  <p class="muted">Total cases: {{ result.total_cases }}. Timestamp: {{ result.timestamp.isoformat() }}.</p>
+  {% if not standalone %}
+  <p class="artifact-links">
+    <a href="{{ url_for('artifacts', path=json_filename) }}">JSON result</a>
+    <a href="{{ url_for('artifacts', path=html_filename) }}">Saved HTML report</a>
+    <a href="{{ url_for('index') }}">Start another run</a>
+  </p>
+  {% endif %}
+</section>
+
+<section class="panel">
+  <h2>Per-Case Results</h2>
+  <table class="results-table">
+    <thead>
+      <tr>
+        <th>Case ID</th>
+        <th>Score</th>
+        <th>Skill Execution</th>
+        <th>Error</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for case in result.cases %}
+      <tr>
+        <td>{{ case.id }}</td>
+        <td>{{ case.score }}</td>
+        <td>{{ "Succeeded" if case.skill_execution_succeeded else "Failed" }}</td>
+        <td>{{ case.error or "-" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="panel">
+  <h2>Raw JSON Result</h2>
+  <details open>
+    <summary>Show JSON</summary>
+    <pre class="json-block">{{ json_text }}</pre>
+  </details>
+</section>
+{% endblock %}

@@ -1,0 +1,1 @@
+"""SkillCheck application package."""
